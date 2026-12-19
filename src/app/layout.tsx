@@ -5,6 +5,9 @@ import { siteConfig } from "@/config/site";
 import JsonLd from "@/components/seo/JsonLd";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 
+import Header from "@/components/layout/Header";
+import Preloader from "@/components/animations/Preloader";
+
 import "./globals.css";
 
 const manrope = Manrope({
@@ -98,6 +101,12 @@ const structuredData = {
         "@type": "Country",
         name: siteConfig.country,
       },
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/images/brand/nuovo-logo.webp`,
+        width: 535,
+        height: 122,
+      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Construction and Design Services",
@@ -130,16 +139,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-PK">
-      <body
-        className={`${manrope.variable} ${cormorant.variable}`}
-      >
+      <body className={`${manrope.variable} ${cormorant.variable}`}>
         <JsonLd data={structuredData} />
 
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
 
+        <Preloader />
+
         <SmoothScroll>
+          <Header />
+
           <main id="main-content">{children}</main>
         </SmoothScroll>
       </body>

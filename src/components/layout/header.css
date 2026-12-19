@@ -1,0 +1,220 @@
+.nuovo-header {
+  position: fixed;
+  inset: 20px 0 auto;
+  z-index: 100;
+  padding-inline: var(--page-gutter);
+  transition: top 0.35s ease;
+}
+
+.nuovo-header-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1600px;
+  min-height: 88px;
+  margin-inline: auto;
+  padding: 14px 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  border: 1px solid transparent;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    min-height 0.35s ease;
+}
+
+.nuovo-header.is-scrolled {
+  top: 12px;
+}
+
+.nuovo-header.is-scrolled .nuovo-header-inner {
+  min-height: 72px;
+  background: rgba(0, 26, 20, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(201, 166, 107, 0.2);
+  border-radius: 4px;
+}
+
+.nuovo-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.nuovo-brand img {
+  width: 210px;
+  height: auto;
+  object-fit: contain;
+}
+
+.nuovo-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.nuovo-desktop-nav a {
+  position: relative;
+  padding-block: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ivory);
+  transition: color 0.3s ease;
+}
+
+.nuovo-desktop-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.nuovo-desktop-nav a:hover,
+.nuovo-desktop-nav a.active {
+  color: var(--color-gold);
+}
+
+.nuovo-desktop-nav a:hover::after,
+.nuovo-desktop-nav a.active::after {
+  transform: scaleX(1);
+}
+
+.nuovo-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all 0.3s ease;
+}
+
+.nuovo-header-cta:hover {
+  background: var(--color-gold);
+  color: var(--color-emerald-dark);
+}
+
+.nuovo-menu-toggle,
+.nuovo-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .nuovo-header {
+    top: 10px;
+    padding-inline: 16px;
+  }
+
+  .nuovo-header-inner,
+  .nuovo-header.is-scrolled .nuovo-header-inner {
+    min-height: 66px;
+    padding: 10px 14px;
+  }
+
+  .nuovo-brand img {
+    width: clamp(145px, 40vw, 190px);
+  }
+
+  .nuovo-desktop-nav,
+  .nuovo-header-cta {
+    display: none;
+  }
+
+  .nuovo-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: var(--color-gold);
+    border: 1px solid rgba(201, 166, 107, 0.35);
+  }
+
+  .nuovo-header.is-open .nuovo-header-inner {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+  }
+
+  .nuovo-mobile-menu {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 100px 28px 36px;
+    padding-bottom: max(36px, env(safe-area-inset-bottom));
+    background: var(--color-emerald-dark);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .nuovo-mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nuovo-mobile-menu nav a {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 12px;
+    padding-block: 18px;
+    border-bottom: 1px solid rgba(201, 166, 107, 0.2);
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-size: clamp(28px, 8vw, 58px);
+    line-height: 1.1;
+  }
+
+  .nuovo-mobile-menu nav a.active {
+    color: var(--color-gold);
+  }
+
+  .nuovo-menu-number {
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 10px;
+    color: var(--color-gold);
+  }
+
+  .nuovo-mobile-menu nav svg {
+    color: var(--color-gold);
+  }
+
+  .nuovo-mobile-contact {
+    margin-top: 12px;
+  }
+
+  .nuovo-mobile-contact a {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 17px;
+  }
+}
+
+@media (max-height: 650px) and (max-width: 1023px) {
+  .nuovo-mobile-menu {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .nuovo-mobile-menu nav a {
+    padding-block: 12px;
+  }
+}
