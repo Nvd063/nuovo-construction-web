@@ -54,33 +54,35 @@ export default function Hero() {
     return () => window.clearTimeout(timer);
   }, [playing, slides.current]);
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".nuovo-hero-copy > *", {
-        y: 20,
-        stagger: 0.09,
-        duration: 0.85,
-        ease: "power3.out",
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".nuovo-hero-copy > *", {
+          y: 20,
+          stagger: 0.09,
+          duration: 0.85,
+          ease: "power3.out",
+        });
       });
-    });
 
-    return () => mm.revert();
-  }, { scope: root });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
 
   function selectSlide(index: number) {
     setPaused(true);
     setSlides((old) =>
-      old.current === index
-        ? old
-        : { previous: old.current, current: index },
+      old.current === index ? old : { previous: old.current, current: index },
     );
   }
 
-  const visibleSlides = slides.previous === null
-    ? [slides.current]
-    : [slides.previous, slides.current];
+  const visibleSlides =
+    slides.previous === null
+      ? [slides.current]
+      : [slides.previous, slides.current];
 
   return (
     <section
@@ -123,7 +125,8 @@ export default function Hero() {
       <div className="nuovo-hero-inner">
         <div className="nuovo-hero-copy">
           <p className="nuovo-hero-eyebrow">
-            Architecture <span>·</span> Construction <span>·</span> Interior <span>·</span> Renovation
+            Architecture <span>·</span> Construction <span>·</span> Interior{" "}
+            <span>·</span> Renovation
           </p>
 
           <h1 id="nuovo-hero-title">
@@ -132,8 +135,8 @@ export default function Hero() {
           </h1>
 
           <p className="nuovo-hero-description">
-            A+ Construction, Renovation, Interior &amp; Exterior Designing,
-            and Property Buying &amp; Selling — all under one roof.
+            A+ Constructions Services, Renovation, Interior &amp; Exterior
+            Designing, and Property Buying &amp; Selling — all under one roof.
           </p>
 
           <div className="nuovo-hero-actions">
@@ -141,13 +144,19 @@ export default function Hero() {
               Start a Project <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
             <Link href="/projects" className="nuovo-hero-secondary">
-              <span className="nuovo-hero-project-icon"><ArrowUpRight size={18} aria-hidden="true" /></span>
+              <span className="nuovo-hero-project-icon">
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </span>
               Explore Projects
             </Link>
           </div>
         </div>
 
-        <div className="nuovo-hero-controls" role="group" aria-label="Hero image controls">
+        <div
+          className="nuovo-hero-controls"
+          role="group"
+          aria-label="Hero image controls"
+        >
           {heroSlides.map((slide, i) => (
             <button
               key={slide.image}

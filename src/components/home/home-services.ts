@@ -15,13 +15,13 @@ export const homeServices: HomeService[] = [
     image: "/images/home/construction.webp",
     imageAlt: "Concept visualization of a contemporary concrete residence under construction",
   },
-  {
-    slug: "construction",
-    name: "Construction Services",
-    description: "From groundwork and grey structure to finishing, NUOVO offers coordinated construction support for your property.",
-    image: "/images/home/construction.webp",
-    imageAlt: "Residential construction concept showing its concrete structural framework",
-  },
+  // {
+  //   slug: "construction",
+  //   name: "Construction Services",
+  //   description: "From groundwork and grey structure to finishing, NUOVO offers coordinated construction support for your property.",
+  //   image: "/images/home/construction.webp",
+  //   imageAlt: "Residential construction concept showing its concrete structural framework",
+  // },
   {
     slug: "renovation",
     name: "Renovation Services",

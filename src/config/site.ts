@@ -30,12 +30,10 @@ export const siteConfig = {
 
   services: [
     "A+ Construction Services",
-    "Construction Services",
     "Renovation Services",
     "Architectural Design",
     "Interior Designing",
     "Exterior Designing",
     "Property Buying & Selling",
-    "Turnkey Solutions",
   ],
 } as const;

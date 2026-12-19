@@ -1,5 +1,4 @@
 import {
-  Building2,
   Compass,
   Handshake,
   HardHat,
@@ -10,7 +9,6 @@ import {
 
 const services = [
   { name: "A+ Construction Services", icon: HardHat },
-  { name: "Construction Services", icon: Building2 },
   { name: "Renovation Services", icon: Wrench },
   { name: "Architectural Design", icon: Compass },
   { name: "Interior Designing", icon: Sofa },
