@@ -8,6 +8,8 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Preloader from "@/components/animations/Preloader";
 
+import { Suspense } from "react";
+import ContactDock from "@/components/contact/ContactDock";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -150,7 +152,9 @@ export default function RootLayout({
 
         <SmoothScroll>
           <Header />
-
+          <Suspense fallback={null}>
+            <ContactDock />
+          </Suspense>
           <main id="main-content">{children}</main>
         </SmoothScroll>
       </body>

@@ -124,7 +124,7 @@ async function ProjectContent({ params }: Props) {
       <section className="nuovo-project-cta" aria-labelledby="concept-cta-title">
         <div className="nuovo-project-shell nuovo-project-cta-inner" data-project-reveal>
           <h2 id="concept-cta-title">Discuss your <em>own project.</em></h2>
-          <Link href="/contact" className="nuovo-project-button">Start a Project <ArrowUpRight size={19} aria-hidden="true" /></Link>
+          <Link href={`/contact?project=${encodeURIComponent(concept.title)}`} className="nuovo-project-button">Start a Project <ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
       </section>
     </ProjectsMotion>

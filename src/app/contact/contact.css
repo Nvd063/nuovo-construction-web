@@ -1,0 +1,80 @@
+.nuovo-contact-page {
+  --contact-paper:#f3eee4;
+  --contact-ink:#123128;
+  --contact-gold:#d9b773;
+  --contact-gutter:clamp(24px,7.4vw,115px);
+  color:var(--contact-ink);background:var(--contact-paper)
+}
+.nuovo-contact-shell{width:100%;max-width:1500px;margin-inline:auto;padding-inline:var(--contact-gutter)}
+.nuovo-contact-top{background:#092b23;color:#f5f1e8;padding-block:clamp(111px,15vh,154px) clamp(35px,5.5vw,71px)}
+.nuovo-contact-breadcrumbs{display:flex;align-items:center;gap:9px;font-size:12px;color:#d5dfd7;margin-bottom:26px}
+.nuovo-contact-breadcrumbs [aria-current],.nuovo-contact-breadcrumbs a:hover{color:var(--contact-gold)}
+.nuovo-contact-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.19em;font-weight:650;color:var(--contact-gold);margin:0 0 13px}
+.nuovo-contact-top h1{font-size:clamp(51px,7vw,100px);line-height:.99;letter-spacing:-.045em;font-weight:500;margin:0;max-width:1000px}
+.nuovo-contact-top h1 em{font-weight:500;color:var(--contact-gold)}
+.nuovo-contact-lead{font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:#d6dfd6;max-width:56ch;margin:17px 0 0}
+.nuovo-contact-content{padding-block:clamp(32px,5.5vw,78px)}
+.nuovo-contact-grid{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.25fr);gap:clamp(28px,5.5vw,80px);align-items:start}
+.nuovo-contact-details h2,.nuovo-contact-form-wrap h2{font-size:clamp(33px,4.1vw,57px);font-weight:500;letter-spacing:-.03em;line-height:1.04;margin:0 0 22px}
+.nuovo-contact-form-wrap h2 em{color:#8b632f;font-weight:500}
+.nuovo-contact-entry{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;align-items:center;gap:12px;border-top:1px solid #c6bcab;padding:14px 0;min-width:0}
+.nuovo-contact-entry>svg{color:#8b632f}
+.nuovo-contact-entry span span,.nuovo-contact-entry strong{display:block;overflow-wrap:anywhere}
+.nuovo-contact-entry strong{font-size:13px;font-weight:650}
+.nuovo-contact-entry span span{color:#53655c;font-size:13px}
+.nuovo-contact-entry:hover strong{color:#8b632f}
+.nuovo-contact-figure{margin:15px 0 0}
+.nuovo-contact-figure>div{position:relative;aspect-ratio:4 / 3;overflow:hidden;background:#c7baa3}
+.nuovo-contact-figure img{object-fit:cover;object-position:50% 60%}
+.nuovo-contact-figure figcaption{font-size:10px;color:#58695f;margin-top:7px}
+.nuovo-contact-form-wrap{min-width:0}
+.nuovo-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nuovo-contact-fields label{font-size:13px;font-weight:600;display:block;min-width:0}
+.nuovo-contact-fields input,.nuovo-contact-fields select,.nuovo-contact-fields textarea{
+  display:block;width:100%;max-width:100%;margin-top:7px;padding:11px 12px;
+  min-height:47px;border:1px solid #b8b6aa;border-radius:2px;background:#faf7f0;color:#17362b;
+  font-family:var(--font-manrope),sans-serif;font-size:16px;line-height:1.4;font-weight:400
+}
+.nuovo-contact-fields textarea{resize:vertical;min-height:102px}
+.nuovo-contact-fields select{appearance:auto}
+.nuovo-contact-full{grid-column:1/-1}
+.nuovo-contact-optional{font-weight:400;font-size:11px;color:#53655c}
+.nuovo-inquiry-project{font-size:12px;color:#53655c;margin:0;overflow-wrap:anywhere}
+.nuovo-contact-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.nuovo-contact-privacy{font-size:11px;color:#54665b;line-height:1.55;margin:13px 0 15px}
+.nuovo-contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+.nuovo-contact-submit,.nuovo-contact-whatsapp{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:12px 19px;min-height:48px;border:1px solid #12382d;font-size:13px;font-weight:650;
+  background:#12382d;color:#fff9eb;transition:background .2s,color .2s
+}
+.nuovo-contact-submit:hover{background:#265242}
+.nuovo-contact-submit:disabled{opacity:.65;cursor:wait}
+.nuovo-contact-whatsapp{background:transparent;color:#075e46;border-color:#075e46}
+.nuovo-contact-whatsapp:hover{background:#075e46;color:white}
+.nuovo-contact-error{border-left:3px solid #b34b37;padding:9px 10px;color:#8e2d20;background:#f9e7df;font-size:13px;line-height:1.5}
+.nuovo-inquiry-success{border:1px solid #a5b6a8;padding:clamp(18px,3vw,36px);background:#e8eee4}
+.nuovo-inquiry-success>svg{color:#075f42;margin-bottom:12px}
+.nuovo-inquiry-success h3{font-size:34px;font-weight:500;margin:0 0 10px}
+.nuovo-inquiry-success p{color:#40574a;font-size:14px;line-height:1.6;margin:0 0 14px}
+.nuovo-contact-reset{display:block;margin-top:15px;color:#12382d;border:0;padding:8px 0;background:transparent;text-decoration:underline;font-size:12px}
+.nuovo-contact-page :focus-visible{outline:2px solid #b78d46;outline-offset:3px}
+@media(max-width:1023px){.nuovo-contact-page{--contact-gutter:clamp(20px,5vw,50px)}.nuovo-contact-grid{gap:30px}}
+@media(max-width:800px){
+  .nuovo-contact-page{--contact-gutter:20px}
+  .nuovo-contact-top{padding-block:96px 32px}
+  .nuovo-contact-top h1{font-size:clamp(42px,11vw,66px)}
+  .nuovo-contact-breadcrumbs{margin-bottom:20px}
+  .nuovo-contact-lead{font-size:14px}
+  .nuovo-contact-grid{grid-template-columns:1fr;gap:29px}
+  .nuovo-contact-details{order:2}
+  .nuovo-contact-form-wrap{order:1}
+  .nuovo-contact-figure>div{aspect-ratio:16 / 9}
+}
+@media(max-width:480px){.nuovo-contact-fields{grid-template-columns:1fr;gap:12px}.nuovo-contact-actions>*{flex:1 1 140px;padding-inline:10px}.nuovo-contact-fields input,.nuovo-contact-fields select,.nuovo-contact-fields textarea{margin-top:5px}.nuovo-contact-details h2,.nuovo-contact-form-wrap h2{font-size:38px;margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){.nuovo-contact-page button,.nuovo-contact-page a{transition:none}}
+.nuovo-contact-hero-links{display:none}
+.nuovo-contact-top h1,.nuovo-contact-form-wrap{animation:nuovo-contact-in .65s ease both}
+@keyframes nuovo-contact-in{from{transform:translateY(12px)}to{transform:translateY(0)}}
+@media(max-width:800px){.nuovo-contact-hero-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.nuovo-contact-hero-links a{display:inline-flex;align-items:center;gap:8px;min-height:43px;border:1px solid #d9b7738c;padding:9px 15px;color:#f6e3b8;font-size:12px;font-weight:600}}
+@media(prefers-reduced-motion:reduce){.nuovo-contact-top h1,.nuovo-contact-form-wrap{animation:none}}

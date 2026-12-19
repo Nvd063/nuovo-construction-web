@@ -1,0 +1,23 @@
+.nuovo-contact-dock {
+  position: fixed;
+  z-index: 80;
+  right: max(15px,env(safe-area-inset-right));
+  bottom: max(18px,env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+}
+.nuovo-contact-dock a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #f7eddd;
+  background: #092b23;
+  border: 1px solid #c9a66b;
+  box-shadow: 0 5px 20px #0004;
+}
+.nuovo-contact-dock a:hover { background: #244838; }
+.nuovo-contact-dock .nuovo-dock-whatsapp { background: #075e46; color: #fff; border-color: #d3dfd2; }
+.nuovo-contact-dock .nuovo-dock-whatsapp:hover { background: #0b7555; }
+@media(max-width:640px){.nuovo-contact-dock{right:10px;bottom:max(12px,env(safe-area-inset-bottom));gap:6px}.nuovo-contact-dock a{width:44px;height:44px}}
