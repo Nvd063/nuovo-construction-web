@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import HomeContent from "@/components/home/HomeContent";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteConfig } from "@/config/site";
 import { createMetadata } from "@/lib/seo";
 
 const title = "Architecture, Interior Design & Construction";
@@ -26,11 +29,24 @@ export const metadata: Metadata = {
   },
 };
 
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${siteConfig.url}/#webpage`,
+  url: `${siteConfig.url}/`,
+  name: `${title} | ${siteConfig.name}`,
+  description,
+  inLanguage: "en-PK",
+  isPartOf: { "@id": `${siteConfig.url}/#website` },
+  about: { "@id": `${siteConfig.url}/#organization` },
+};
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeStructuredData} />
       <Hero />
-      <div id="home-content" />
+      <HomeContent />
     </>
   );
 }
