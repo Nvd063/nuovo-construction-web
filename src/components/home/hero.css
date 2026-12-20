@@ -683,3 +683,16 @@
     padding-block: 10px;
   }
 }
+
+/* Desktop hero content vertical centering */
+@media (min-width: 1024px) {
+  .nuovo-hero-inner {
+    align-items: center;
+    padding-top: 120px;
+    padding-bottom: 60px;
+  }
+
+  .nuovo-hero-copy {
+    margin-block: auto;
+  }
+}
