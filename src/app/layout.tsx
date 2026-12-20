@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
+import { Suspense, type ReactNode } from "react";
 
 import { siteConfig } from "@/config/site";
+import { contactConfig } from "@/config/contact";
+
 import JsonLd from "@/components/seo/JsonLd";
 import SmoothScroll from "@/components/providers/SmoothScroll";
-
 import Header from "@/components/layout/Header";
-import Preloader from "@/components/animations/Preloader";
-
-import { Suspense } from "react";
-import ContactDock from "@/components/contact/ContactDock";
-import "./globals.css";
 import Footer from "@/components/layout/Footer";
+import Preloader from "@/components/animations/Preloader";
+import ContactDock from "@/components/contact/ContactDock";
+
+import "./globals.css";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -57,6 +58,7 @@ export const metadata: Metadata = {
   robots: {
     index: isIndexable,
     follow: isIndexable,
+
     googleBot: {
       index: isIndexable,
       follow: isIndexable,
@@ -91,30 +93,46 @@ export const viewport: Viewport = {
 
 const structuredData = {
   "@context": "https://schema.org",
+
   "@graph": [
     {
       "@type": "GeneralContractor",
       "@id": `${siteConfig.url}/#organization`,
+
       name: siteConfig.legalName,
       alternateName: siteConfig.name,
       url: siteConfig.url,
       description: siteConfig.description,
+
       telephone: siteConfig.phone.international,
+      email: contactConfig.email,
+
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "Project Inquiries",
+        telephone: siteConfig.phone.international,
+        email: contactConfig.email,
+      },
+
       areaServed: {
         "@type": "Country",
         name: siteConfig.country,
       },
+
       logo: {
         "@type": "ImageObject",
         url: `${siteConfig.url}/images/brand/nuovo-logo.webp`,
         width: 535,
         height: 122,
       },
+
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Construction and Design Services",
+
         itemListElement: siteConfig.services.map((service) => ({
           "@type": "Offer",
+
           itemOffered: {
             "@type": "Service",
             name: service,
@@ -122,12 +140,15 @@ const structuredData = {
         })),
       },
     },
+
     {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
+
       name: siteConfig.legalName,
       url: siteConfig.url,
       inLanguage: "en-PK",
+
       publisher: {
         "@id": `${siteConfig.url}/#organization`,
       },
@@ -138,7 +159,7 @@ const structuredData = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en-PK">
@@ -153,19 +174,18 @@ export default function RootLayout({
 
         <SmoothScroll>
           <Header />
+
+          <main id="main-content">
+            {children}
+          </main>
+
+          <Footer />
+
           <Suspense fallback={null}>
             <ContactDock />
           </Suspense>
-          <main id="main-content">{children}</main>
         </SmoothScroll>
       </body>
-      <main id="main-content">{children}</main>
-
-      <Footer />
-
-      <Suspense fallback={null}>
-        <ContactDock />
-      </Suspense>
     </html>
   );
 }
