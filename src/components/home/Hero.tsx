@@ -21,7 +21,7 @@ function subscribeMotion(callback: () => void) {
   query.addEventListener("change", callback);
   return () => query.removeEventListener("change", callback);
 }
-
+  
 function useReducedMotion() {
   return useSyncExternalStore(
     subscribeMotion,
@@ -44,15 +44,15 @@ export default function Hero() {
   useEffect(() => {
     if (!playing) return;
 
-    const timer = window.setTimeout(() => {
+    const timer = window.setInterval(() => {
       setSlides(({ current }) => ({
         previous: current,
         current: (current + 1) % heroSlides.length,
       }));
     }, slideDuration);
 
-    return () => window.clearTimeout(timer);
-  }, [playing, slides.current]);
+    return () => window.clearInterval(timer);
+  }, [playing]);
 
   useGSAP(
     () => {

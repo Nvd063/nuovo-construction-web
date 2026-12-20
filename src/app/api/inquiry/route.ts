@@ -5,7 +5,6 @@ import nodemailer from "nodemailer";
 import { contactConfig } from "@/config/contact";
 import { inquirySchema } from "@/lib/inquiry-schema";
 
-export const runtime = "nodejs";
 
 // Best-effort per-instance protection. Use a shared store/edge rate limits in a scaled deployment.
 const windows = new Map<string, { count: number; expires: number }>();
