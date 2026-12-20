@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import "./trusted-clients.css";
 
 const clients = [
@@ -25,57 +25,74 @@ const clients = [
 ];
 
 export default function TrustedClients() {
-  const [paused, setPaused] = useState(false);
+  const [active, setActive] = useState(0);
+
+  const changeClient = (direction: number) => {
+    setActive(
+      (current) =>
+        (current + direction + clients.length) % clients.length
+    );
+  };
 
   return (
-    <section
-      className="nuovo-trusted-clients"
-      aria-labelledby="trusted-clients-title"
-    >
+    <section className="nuovo-trusted-clients">
       <div className="nuovo-editorial-container">
-        <div className="nuovo-partners-heading">
-          <h2 id="trusted-clients-title">
-            Trusted Clients <em>&amp; Partners.</em>
-          </h2>
+
+        <h2 className="nuovo-partners-title">
+          Trusted Clients <em>&amp; Partners.</em>
+        </h2>
+
+        {/* Desktop */}
+        <div className="nuovo-partners-desktop">
+          {clients.map((client) => (
+            <div key={client.name} className="nuovo-partner-image">
+              <Image
+                src={client.logo}
+                alt={client.name}
+                fill
+                sizes="220px"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile spotlight */}
+        <div className="nuovo-partners-mobile">
 
           <button
-            type="button"
-            className="nuovo-marquee-control"
-            onClick={() => setPaused(!paused)}
-            aria-label={paused ? "Play logos" : "Pause logos"}
+            onClick={() => changeClient(-1)}
+            aria-label="Previous client"
+            className="nuovo-partner-arrow"
           >
-            {paused ? <Play size={16} /> : <Pause size={16} />}
+            <ArrowLeft size={20} />
+          </button>
+
+          <div
+            className="nuovo-partner-spotlight"
+            key={active}
+            aria-live="polite"
+          >
+            <div className="nuovo-spotlight-image">
+              <Image
+                src={clients[active].logo}
+                alt={clients[active].name}
+                fill
+                sizes="220px"
+              />
+            </div>
+
+            <p>{clients[active].name}</p>
+          </div>
+
+          <button
+            onClick={() => changeClient(1)}
+            aria-label="Next client"
+            className="nuovo-partner-arrow"
+          >
+            <ArrowRight size={20} />
           </button>
         </div>
 
-        <div className="nuovo-partners-viewport">
-          <div
-            className={`nuovo-partners-track ${
-              paused ? "is-paused" : ""
-            }`}
-          >
-            {[0, 1].map((group) => (
-              <ul
-                key={group}
-                className="nuovo-partners-group"
-                aria-hidden={group === 1 ? true : undefined}
-              >
-                {clients.map((client) => (
-                  <li key={client.name}>
-                    <div className="nuovo-partner-logo">
-                      <Image
-                        src={client.logo}
-                        alt={group === 0 ? client.name : ""}
-                        fill
-                        sizes="200px"
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

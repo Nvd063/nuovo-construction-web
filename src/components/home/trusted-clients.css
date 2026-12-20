@@ -1,194 +1,104 @@
 .nuovo-trusted-clients {
   background: #fff;
   color: #102b24;
-  padding-block: clamp(30px, 4vw, 58px);
-  overflow: hidden;
+  padding-block: 48px;
 }
 
-.nuovo-partners-heading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 26px;
-}
-
-.nuovo-partners-heading h2 {
+.nuovo-partners-title {
   font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 56px);
   font-weight: 500;
-  font-size: clamp(30px, 3.4vw, 54px);
-  line-height: 1.1;
   text-align: center;
-  margin: 0;
+  margin: 0 0 24px;
 }
 
-.nuovo-partners-heading h2 em {
+.nuovo-partners-title em {
   color: #a17b40;
-  font-weight: 500;
 }
 
-.nuovo-partners-viewport {
-  overflow: hidden;
-}
-
-.nuovo-partners-track {
-  display: flex;
-  width: 100%;
-}
-
-.nuovo-partners-group {
-  display: flex;
-  justify-content: space-around;
+.nuovo-partners-desktop {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
   align-items: center;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  flex-shrink: 0;
 }
 
-.nuovo-partners-group[aria-hidden="true"] {
-  display: none;
-}
-
-.nuovo-partners-group li {
-  flex-shrink: 0;
-  width: 23%;
-  padding: 10px;
-}
-
-.nuovo-partner-logo {
+.nuovo-partner-image {
   position: relative;
-  width: 100%;
-  height: 110px;
-  transition: transform 0.35s ease;
+  height: 130px;
 }
 
-.nuovo-partner-logo img {
+.nuovo-partner-image img,
+.nuovo-spotlight-image img {
   object-fit: contain;
 }
 
-.nuovo-partner-logo:hover {
-  transform: scale(1.07);
-}
-
-.nuovo-marquee-control {
+.nuovo-partners-mobile {
   display: none;
 }
 
-/* Mobile animated logo ribbon */
 @media (max-width: 767px) {
-  .nuovo-partners-track {
-    width: max-content;
-    animation: nuovo-partners-scroll 18s linear infinite;
+
+  .nuovo-trusted-clients {
+    padding-block: 26px;
   }
 
-  .nuovo-partners-group {
-    width: auto;
+  .nuovo-partners-desktop {
+    display: none;
   }
 
-  .nuovo-partners-group[aria-hidden="true"] {
-    display: flex;
+  .nuovo-partners-mobile {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 8px;
   }
 
-  .nuovo-partners-group li {
-    width: 170px;
-    padding: 10px 16px;
+  .nuovo-partner-spotlight {
+    min-width: 0;
+    text-align: center;
+    animation: partner-reveal 0.45s ease both;
   }
 
-  .nuovo-partner-logo {
-    height: 95px;
+  .nuovo-spotlight-image {
+    position: relative;
+    width: 100%;
+    height: 160px;
   }
 
-  .nuovo-partners-heading {
-    margin-bottom: 12px;
+  .nuovo-partner-spotlight p {
+    margin: 14px 0 0;
+    font-size: 12px;
+    font-weight: 600;
   }
 
-  .nuovo-marquee-control {
+  .nuovo-partner-arrow {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-    color: #a17b40;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #c9a66b;
+    border-radius: 50%;
+    color: #102b24;
     background: transparent;
-    border: 0;
-  }
-
-  .nuovo-partners-track.is-paused,
-  .nuovo-partners-viewport:hover .nuovo-partners-track {
-    animation-play-state: paused;
+    cursor: pointer;
   }
 }
 
-@keyframes nuovo-partners-scroll {
+@keyframes partner-reveal {
   from {
-    transform: translateX(0);
+    opacity: 0;
+    transform: translateY(8px);
   }
+
   to {
-    transform: translateX(-50%);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nuovo-partners-track {
+  .nuovo-partner-spotlight {
     animation: none;
-  }
-
-  .nuovo-partners-viewport {
-    overflow-x: auto;
-  }
-
-  .nuovo-partners-group[aria-hidden="true"],
-  .nuovo-marquee-control {
-    display: none;
-  }
-}
-
-/* Mobile-only premium brand showcase */
-@media (max-width: 767px) {
-
-  .nuovo-trusted-clients {
-    padding-block: 24px;
-  }
-
-  .nuovo-partners-track {
-    width: 100%;
-    animation: none;
-  }
-
-  .nuovo-partners-group {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-  }
-
-  .nuovo-partners-group[aria-hidden="true"],
-  .nuovo-marquee-control {
-    display: none;
-  }
-
-  .nuovo-partners-group li {
-    width: 100%;
-    padding: 0;
-  }
-
-  .nuovo-partner-logo {
-    height: clamp(115px, 36vw, 150px);
-    overflow: hidden;
-  }
-
-  .nuovo-partner-logo img {
-    object-fit: contain;
-  }
-
-  /* Enlarge Zara Shahjahan's artwork */
-  .nuovo-partners-group li:nth-child(2) img {
-    transform: scale(1.25);
-  }
-
-  .nuovo-partner-logo:hover {
-    transform: none;
   }
 }
