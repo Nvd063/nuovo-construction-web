@@ -366,3 +366,65 @@
     justify-content: center;
   }
 }
+
+/* Compact mobile footer spacing */
+@media (max-width: 640px) {
+
+  .nuovo-footer-cta {
+    padding-block: 18px;
+    gap: 12px;
+  }
+
+  .nuovo-footer-cta h2 {
+    font-size: clamp(29px, 8vw, 36px);
+  }
+
+  .nuovo-footer-grid {
+    gap: 10px;
+    padding-block: 16px;
+  }
+
+  .nuovo-footer-brand img {
+    width: 190px;
+  }
+
+  .nuovo-footer-brand p {
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .nuovo-footer-navigation,
+  .nuovo-footer-services,
+  .nuovo-footer-contact {
+    padding-top: 10px;
+  }
+
+  .nuovo-footer-grid h2 {
+    margin-bottom: 5px;
+  }
+
+  .nuovo-footer-grid li a {
+    min-height: 28px;
+  }
+
+  .nuovo-footer-services ul {
+    row-gap: 0;
+  }
+
+  .nuovo-footer-contact address {
+    gap: 3px;
+  }
+
+  .nuovo-footer-contact address a {
+    min-height: 30px;
+  }
+
+  .nuovo-footer-bottom {
+    padding-block: 10px;
+    gap: 0;
+  }
+
+  .nuovo-footer-top {
+    min-height: 28px;
+  }
+}
