@@ -206,7 +206,7 @@ export default function AboutPage() {
                 alt="Mubeen Mughal, Owner of NUOVO Construction Services"
                 fill
                 sizes="(max-width: 767px) 100vw, 45vw"
-                quality={85}
+  
               />
             </div>
 
