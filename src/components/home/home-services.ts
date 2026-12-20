@@ -55,14 +55,14 @@ export const homeServices: HomeService[] = [
     slug: "property-buying-selling",
     name: "Property Buying & Selling",
     description: "Discuss your property requirements and explore buying or selling opportunities suited to your goals.",
-    image: "/images/home/property-exterior.webp",
+    image: "/images/home/property-buy-sell.webp",
     imageAlt: "Illustrative residential property concept, not an active property listing",
   },
   {
     slug: "turnkey-solutions",
     name: "Turnkey Solutions",
     description: "Discuss a coordinated approach to your entire project, from initial design and construction through interior work and final finishes.",
-    image: "/images/home/property-exterior.webp",
+    image: "/images/home/property-turnkey-solution.webp",
     imageAlt: "Concept of a completed contemporary residence with a carefully planned exterior",
   },
 ];
