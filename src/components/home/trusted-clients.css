@@ -1,104 +1,106 @@
 .nuovo-trusted-clients {
   background: #fff;
   color: #102b24;
-  padding-block: 48px;
+  padding-block: clamp(32px, 4vw, 56px);
 }
 
 .nuovo-partners-title {
   font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(32px, 3.5vw, 56px);
+  font-size: clamp(30px, 3.5vw, 56px);
   font-weight: 500;
+  line-height: 1.15;
   text-align: center;
   margin: 0 0 24px;
 }
 
 .nuovo-partners-title em {
   color: #a17b40;
+  font-weight: 500;
 }
 
-.nuovo-partners-desktop {
+.nuovo-partners-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   align-items: center;
 }
 
 .nuovo-partner-image {
   position: relative;
+  width: 100%;
   height: 130px;
+  margin-inline: auto;
 }
 
-.nuovo-partner-image img,
-.nuovo-spotlight-image img {
+.nuovo-partner-image img {
   object-fit: contain;
 }
 
-.nuovo-partners-mobile {
-  display: none;
-}
-
+/* Mobile-only arrangement */
 @media (max-width: 767px) {
 
   .nuovo-trusted-clients {
-    padding-block: 26px;
+    padding-block: 28px;
   }
 
-  .nuovo-partners-desktop {
-    display: none;
+  .nuovo-partners-title {
+    margin-bottom: 16px;
   }
 
-  .nuovo-partners-mobile {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .nuovo-partner-spotlight {
-    min-width: 0;
-    text-align: center;
-    animation: partner-reveal 0.45s ease both;
-  }
-
-  .nuovo-spotlight-image {
+  .nuovo-partners-grid {
     position: relative;
-    width: 100%;
-    height: 160px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "zara maria"
+      "arcade dua";
+    grid-auto-rows: 132px;
+    gap: 20px 16px;
+    align-items: center;
+    justify-items: center;
   }
 
-  .nuovo-partner-spotlight p {
-    margin: 14px 0 0;
-    font-size: 12px;
-    font-weight: 600;
+  /* Elegant gold separator between rows */
+  .nuovo-partners-grid::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #c9a66b,
+      transparent
+    );
+    pointer-events: none;
   }
 
-  .nuovo-partner-arrow {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid #c9a66b;
-    border-radius: 50%;
-    color: #102b24;
-    background: transparent;
-    cursor: pointer;
-  }
-}
-
-@keyframes partner-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+  .partner-zara {
+    grid-area: zara;
+    height: 126px;
+    overflow: hidden;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .partner-zara img {
+    transform: scale(1.2);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .nuovo-partner-spotlight {
-    animation: none;
+  .partner-maria {
+    grid-area: maria;
+    height: 95px;
+    max-width: 175px;
+  }
+
+  .partner-arcade {
+    grid-area: arcade;
+    height: 110px;
+    max-width: 175px;
+  }
+
+  .partner-dua {
+    grid-area: dua;
+    width: 120px;
+    height: 120px;
   }
 }
