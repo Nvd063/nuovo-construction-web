@@ -309,3 +309,20 @@
 @media(prefers-reduced-motion:reduce){
   .nuovo-about-page a { transition: none; }
 }
+
+.nuovo-owner-photo {
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+}
+
+.nuovo-owner-photo img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.12);
+}
+
+@media (max-width: 767px) {
+  .nuovo-owner-photo {
+    aspect-ratio: 1 / 1;
+  }
+}

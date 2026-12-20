@@ -11,6 +11,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/animations/Preloader";
 import ContactDock from "@/components/contact/ContactDock";
+import { services } from "@/data/services";
 
 import "./globals.css";
 
@@ -126,14 +127,23 @@ const structuredData = {
 
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Construction and Design Services",
+        name: "NUOVO Construction and Design Services",
 
-        itemListElement: siteConfig.services.map((service) => ({
+        itemListElement: services.map((service) => ({
           "@type": "Offer",
-
           itemOffered: {
             "@type": "Service",
-            name: service,
+            "@id": `${siteConfig.url}/services/${service.slug}#service`,
+            name: service.name,
+            description: service.description,
+            url: `${siteConfig.url}/services/${service.slug}`,
+            provider: {
+              "@id": `${siteConfig.url}/#organization`,
+            },
+            areaServed: {
+              "@type": "Country",
+              name: siteConfig.country,
+            },
           },
         })),
       },
@@ -173,9 +183,7 @@ export default function RootLayout({
         <SmoothScroll>
           <Header />
 
-          <main id="main-content">
-            {children}
-          </main>
+          <main id="main-content">{children}</main>
 
           <Footer />
 

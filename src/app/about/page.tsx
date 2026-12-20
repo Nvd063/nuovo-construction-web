@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Compass, HardHat, Layers3, MessagesSquare } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Compass,
+  HardHat,
+  Layers3,
+  MessagesSquare,
+} from "lucide-react";
 
 import AboutMotion from "@/components/about/AboutMotion";
 import JsonLd from "@/components/seo/JsonLd";
@@ -10,9 +17,10 @@ import { createMetadata } from "@/lib/seo";
 
 import "./about.css";
 
-const title = "About Our Architecture, Design & Construction Studio";
+const title = "Mubeen Mughal – Owner & About Studio";
+
 const description =
-  "Meet NUOVO Construction Services, led by Mubeen Mughal. Explore our approach to A+ Constructions Services, architecture, renovation, interior and exterior design.";
+  "Meet Mubeen Mughal, owner of NUOVO Construction Services, offering A+ construction, architectural design, renovation, interior and exterior designing, property buying and selling, and turnkey solutions.";
 
 const base = createMetadata({ title, description, path: "/about" });
 
@@ -20,12 +28,14 @@ export const metadata: Metadata = {
   ...base,
   openGraph: {
     ...base.openGraph,
-    images: [{
-      url: "/images/about/studio-architecture.webp",
-      width: 1440,
-      height: 960,
-      alt: "Contemporary architecture concept for NUOVO",
-    }],
+    images: [
+      {
+        url: "/images/about/studio-architecture.webp",
+        width: 1440,
+        height: 960,
+        alt: "Contemporary architecture concept for NUOVO",
+      },
+    ],
   },
   twitter: {
     ...base.twitter,
@@ -50,9 +60,14 @@ const aboutStructuredData = {
       mainEntity: { "@id": `${siteConfig.url}/#organization` },
       mentions: {
         "@type": "Person",
-        "@id": `${pageUrl}#owner`,
-        name: siteConfig.owner,
+        "@id": `${siteConfig.url}/about#owner`,
+        name: "Mubeen Mughal",
         jobTitle: "Owner",
+        url: `${siteConfig.url}/about`,
+        image: `${siteConfig.url}/images/about/mubeen-mughal.webp`,
+        worksFor: {
+          "@id": `${siteConfig.url}/#organization`,
+        },
       },
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     },
@@ -60,8 +75,18 @@ const aboutStructuredData = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${siteConfig.url}/` },
-        { "@type": "ListItem", position: 2, name: "About Studio", item: pageUrl },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${siteConfig.url}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About Studio",
+          item: pageUrl,
+        },
       ],
     },
   ],
@@ -117,56 +142,77 @@ export default function AboutPage() {
           <div className="nuovo-about-hero-copy">
             <p className="nuovo-about-kicker">NUOVO Construction Services</p>
             <h1 id="about-title">
-              Shaping spaces.<br /><em>Building with purpose.</em>
+              Shaping spaces.
+              <br />
+              <em>Building with purpose.</em>
             </h1>
             <p className="nuovo-about-hero-description">
-              Architecture, design and construction brought together by a thoughtful vision for every space.
+              Architecture, design and construction brought together by a
+              thoughtful vision for every space.
             </p>
             <a href="#about-studio" className="nuovo-about-explore">
               Discover our studio <ArrowDown size={18} aria-hidden="true" />
             </a>
           </div>
-          <p className="nuovo-about-hero-caption">Architectural concept visualization</p>
+          <p className="nuovo-about-hero-caption">
+            Architectural concept visualization
+          </p>
         </div>
       </section>
 
-      <section className="nuovo-about-studio" id="about-studio" aria-labelledby="studio-title">
+      <section
+        className="nuovo-about-studio"
+        id="about-studio"
+        aria-labelledby="studio-title"
+      >
         <div className="nuovo-about-shell nuovo-about-studio-grid">
           <div className="nuovo-about-studio-copy" data-about-reveal>
             <p className="nuovo-about-kicker">About the studio</p>
             <h2 className="nuovo-about-heading" id="studio-title">
-              Designed around<br /><em>the way you live.</em>
+              Designed around
+              <br />
+              <em>the way you live.</em>
             </h2>
             <p>
-              NUOVO Construction Services brings A+ Constructions Services, architectural design,
-              renovation and interior &amp; exterior designing together. We also offer property
-              buying and selling services and turnkey solutions.
+              NUOVO Construction Services brings A+ Constructions Services,
+              architectural design, renovation and interior &amp; exterior
+              designing together. We also offer property buying and selling
+              services and turnkey solutions.
             </p>
             <p>
-              Our approach is to consider how a space functions, how its materials work together
-              and how each detail contributes to the overall experience.
+              Our approach is to consider how a space functions, how its
+              materials work together and how each detail contributes to the
+              overall experience.
             </p>
             <div className="nuovo-about-owner">
               <div>
                 <h3>{siteConfig.owner}</h3>
                 <p>Owner — NUOVO Construction Services</p>
               </div>
-              <Link href="/contact" aria-label="Contact NUOVO Construction Services" className="nuovo-about-owner-link">
+              <Link
+                href="/contact"
+                aria-label="Contact NUOVO Construction Services"
+                className="nuovo-about-owner-link"
+              >
                 <ArrowUpRight size={24} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           <figure className="nuovo-about-materials" data-about-reveal>
-            <div className="nuovo-about-materials-image">
+            <div className="nuovo-about-materials-image nuovo-owner-photo">
               <Image
-                src="/images/about/design-materials.webp"
-                alt="Design concept palette of natural limestone, timber, concrete and bronze material samples"
+                src="/images/about/mubeen-mughal.webp"
+                alt="Mubeen Mughal, Owner of NUOVO Construction Services"
                 fill
-                sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1200px) 45vw, 560px"
+                sizes="(max-width: 767px) 100vw, 45vw"
+                quality={85}
               />
             </div>
-            <figcaption>Materials and architectural design concept</figcaption>
+
+            <figcaption>
+              Mubeen Mughal — Owner, NUOVO Construction Services
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -180,7 +226,10 @@ export default function AboutPage() {
                 Every detail <em>has a purpose.</em>
               </h2>
             </div>
-            <p>A considered path from your initial ideas to the agreed project requirements.</p>
+            <p>
+              A considered path from your initial ideas to the agreed project
+              requirements.
+            </p>
           </div>
           <ol className="nuovo-about-steps">
             {steps.map(({ title: stepTitle, text, icon: Icon }) => (
