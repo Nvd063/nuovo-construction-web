@@ -194,7 +194,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="nuovo-about-cta" aria-labelledby="about-cta-title">
+      {/* <section className="nuovo-about-cta" aria-labelledby="about-cta-title">
         <div className="nuovo-about-shell nuovo-about-cta-inner" data-about-reveal>
           <h2 id="about-cta-title" className="nuovo-about-heading">
             Let&apos;s create <em>something meaningful.</em>
@@ -203,7 +203,7 @@ export default function AboutPage() {
             Start a Project <ArrowUpRight size={19} aria-hidden="true" />
           </Link>
         </div>
-      </section>
+      </section> */}
     </AboutMotion>
   );
 }

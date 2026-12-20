@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+
+import { ArrowLeft } from "lucide-react";
 
 import ProjectsMotion from "@/components/projects/ProjectsMotion";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -121,12 +122,12 @@ async function ProjectContent({ params }: Props) {
           </div>
         </div>
       </section>
-      <section className="nuovo-project-cta" aria-labelledby="concept-cta-title">
+      {/* <section className="nuovo-project-cta" aria-labelledby="concept-cta-title">
         <div className="nuovo-project-shell nuovo-project-cta-inner" data-project-reveal>
           <h2 id="concept-cta-title">Discuss your <em>own project.</em></h2>
           <Link href={`/contact?project=${encodeURIComponent(concept.title)}`} className="nuovo-project-button">Start a Project <ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
-      </section>
+      </section> */}
     </ProjectsMotion>
   );
 }

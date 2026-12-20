@@ -43,7 +43,7 @@ export default function HomeContent() {
 
       <ServicesExplorer />
 
-      <section className="nuovo-home-cta" aria-labelledby="nuovo-home-cta-title">
+      {/* <section className="nuovo-home-cta" aria-labelledby="nuovo-home-cta-title">
         <div className="nuovo-editorial-container nuovo-cta-inner" data-home-reveal>
           <div>
             <p className="nuovo-home-eyebrow">Start a project</p>
@@ -55,7 +55,7 @@ export default function HomeContent() {
             Tell us about your project <ArrowUpRight size={20} aria-hidden="true" />
           </Link>
         </div>
-      </section>
+      </section> */}
     </HomeMotion>
   );
 }

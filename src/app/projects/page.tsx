@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+
 
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import ProjectsMotion from "@/components/projects/ProjectsMotion";
@@ -94,12 +94,12 @@ export default function ProjectsPage() {
         </div>
       </section>
       <ProjectGallery />
-      <section className="nuovo-project-cta" aria-labelledby="project-cta-title">
+      {/* <section className="nuovo-project-cta" aria-labelledby="project-cta-title">
         <div className="nuovo-project-shell nuovo-project-cta-inner" data-project-reveal>
           <h2 id="project-cta-title">What do you <em>envision?</em></h2>
           <Link href="/contact" className="nuovo-project-button">Start a Project <ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
-      </section>
+      </section> */}
     </ProjectsMotion>
   );
 }
