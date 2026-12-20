@@ -5,22 +5,31 @@ import { ArrowUpRight } from "lucide-react";
 import HomeMotion from "./HomeMotion";
 import ServicesExplorer from "./ServicesExplorer";
 import "./home-content.css";
+import TrustedClients from "./TrustedClients";
 
 export default function HomeContent() {
   return (
     <HomeMotion>
-      <section className="nuovo-studio-intro" aria-labelledby="nuovo-studio-title">
+      <section
+        className="nuovo-studio-intro"
+        aria-labelledby="nuovo-studio-title"
+      >
         <div className="nuovo-editorial-container nuovo-studio-grid">
           <div className="nuovo-studio-copy" data-home-reveal>
             <p className="nuovo-home-eyebrow">About NUOVO</p>
             <h2 id="nuovo-studio-title" className="nuovo-home-heading">
-              Thoughtful design.<br /><em>Purposeful spaces.</em>
+              Thoughtful design.
+              <br />
+              <em>Purposeful spaces.</em>
             </h2>
             <p className="nuovo-home-paragraph">
-              NUOVO Construction Services brings architecture, construction, renovation and interior &amp; exterior design together to shape spaces around the way you live.
+              NUOVO Construction Services brings architecture, construction,
+              renovation and interior &amp; exterior design together to shape
+              spaces around the way you live.
             </p>
             <p className="nuovo-home-paragraph">
-              Led by Mubeen Mughal, our approach considers each project from its first ideas and structural requirements to its finishing details.
+              Led by Mubeen Mughal, our approach considers each project from its
+              first ideas and structural requirements to its finishing details.
             </p>
             <Link href="/about" className="nuovo-editorial-link">
               About the studio <ArrowUpRight size={19} aria-hidden="true" />
@@ -42,7 +51,7 @@ export default function HomeContent() {
       </section>
 
       <ServicesExplorer />
-
+      <TrustedClients />
       {/* <section className="nuovo-home-cta" aria-labelledby="nuovo-home-cta-title">
         <div className="nuovo-editorial-container nuovo-cta-inner" data-home-reveal>
           <div>
