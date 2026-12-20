@@ -11,6 +11,7 @@ import Preloader from "@/components/animations/Preloader";
 import { Suspense } from "react";
 import ContactDock from "@/components/contact/ContactDock";
 import "./globals.css";
+import Footer from "@/components/layout/Footer";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -158,6 +159,13 @@ export default function RootLayout({
           <main id="main-content">{children}</main>
         </SmoothScroll>
       </body>
+      <main id="main-content">{children}</main>
+
+      <Footer />
+
+      <Suspense fallback={null}>
+        <ContactDock />
+      </Suspense>
     </html>
   );
 }
