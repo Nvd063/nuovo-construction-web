@@ -637,3 +637,49 @@
     display: none;
   }
 }
+
+
+
+/* Mobile-only hero refinement */
+@media (max-width: 640px) {
+
+  .nuovo-hero {
+    min-height: auto;
+    grid-template-rows: auto auto;
+  }
+
+  .nuovo-hero-inner {
+    padding-top: clamp(180px, 38svh, 315px);
+    padding-bottom: 6px;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  /* Improved background image framing */
+  .nuovo-hero-image img {
+    object-position: 72% center !important;
+  }
+
+  .nuovo-hero-image img[src*="hero-villa"] {
+    transform: scale(1.12);
+    transform-origin: 72% 75%;
+  }
+
+  /* Hide slide numbering */
+  .nuovo-hero-controls button:not(.nuovo-hero-play) {
+    display: none;
+  }
+
+  /* Keep pause/play control */
+  .nuovo-hero-controls {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    right: 10px;
+    transform: none;
+  }
+
+  .nuovo-hero-concept {
+    padding-block: 10px;
+  }
+}
