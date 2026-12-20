@@ -144,3 +144,51 @@
     display: none;
   }
 }
+
+/* Mobile-only premium brand showcase */
+@media (max-width: 767px) {
+
+  .nuovo-trusted-clients {
+    padding-block: 24px;
+  }
+
+  .nuovo-partners-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .nuovo-partners-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .nuovo-partners-group[aria-hidden="true"],
+  .nuovo-marquee-control {
+    display: none;
+  }
+
+  .nuovo-partners-group li {
+    width: 100%;
+    padding: 0;
+  }
+
+  .nuovo-partner-logo {
+    height: clamp(115px, 36vw, 150px);
+    overflow: hidden;
+  }
+
+  .nuovo-partner-logo img {
+    object-fit: contain;
+  }
+
+  /* Enlarge Zara Shahjahan's artwork */
+  .nuovo-partners-group li:nth-child(2) img {
+    transform: scale(1.25);
+  }
+
+  .nuovo-partner-logo:hover {
+    transform: none;
+  }
+}
