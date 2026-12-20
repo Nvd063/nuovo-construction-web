@@ -1,27 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { isSiteIndexable } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const isIndexable =
-    process.env.NODE_ENV === "production" &&
-    !siteConfig.url.includes("localhost");
-
-  if (!isIndexable) {
-    return {
-      rules: {
-        userAgent: "*",
-        disallow: "/",
-      },
-    };
-  }
-
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
+    ...(isSiteIndexable ? { sitemap: new URL("/sitemap.xml", siteConfig.url).href } : {}),
   };
 }

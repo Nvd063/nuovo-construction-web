@@ -4,7 +4,7 @@ import { Suspense, type ReactNode } from "react";
 
 import { siteConfig } from "@/config/site";
 import { contactConfig } from "@/config/contact";
-
+import { isSiteIndexable } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Header from "@/components/layout/Header";
@@ -28,9 +28,7 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const isIndexable =
-  process.env.NODE_ENV === "production" &&
-  !siteConfig.url.includes("localhost");
+const isIndexable = isSiteIndexable;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

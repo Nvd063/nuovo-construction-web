@@ -3,15 +3,14 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
-import { contactConfig, contactServices } from "@/config/contact";
+import { contactConfig } from "@/config/contact";
+import { services } from "@/data/services";
 import { emailLink, whatsappLink } from "@/lib/contact-links";
 import FooterMotion from "./FooterMotion";
 
 import "./footer.css";
 
 export default function Footer() {
-  const services = contactServices.filter((service) => service !== "Not sure yet");
-
   return (
     <FooterMotion>
       <div className="nuovo-footer-shell">
@@ -51,8 +50,8 @@ export default function Footer() {
             <h2>Services</h2>
             <ul>
               {services.map((service) => (
-                <li key={service}>
-                  <Link href={`/contact?service=${encodeURIComponent(service)}`}>{service}</Link>
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`}>{service.name}</Link>
                 </li>
               ))}
             </ul>
